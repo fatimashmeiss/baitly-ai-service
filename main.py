@@ -4,6 +4,7 @@ from pydantic import BaseModel
 import requests
 import re
 from typing import List, Dict, Any, Optional
+import os
 
 app = FastAPI(title="Baitly AI Dorm Recommendation Service")
 
@@ -15,7 +16,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-LARAVEL_API_BASE_URL = "http://127.0.0.1:8000/api"
+LARAVEL_API_BASE_URL = os.getenv(
+    "LARAVEL_API_BASE_URL",
+    "http://127.0.0.1:8000/api",
+).rstrip("/")
 
 OUT_OF_SCOPE_REPLY = (
     "Sorry, I can only help with Baitly dorm-related questions and website actions. "
