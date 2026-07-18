@@ -13,3 +13,7 @@ __pycache__/
 .mypy_cache/
 .idea/
 .vscode/
+.env
+chroma_persist/
+__pycache__/
+*.pyc
